@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "jest",
+  "jest": {
+    "configFile": "jest.config.js",
+    "enableFindRelatedTests": false
+  },
+  "coverageAnalysis": "perTest",
+  "mutate": [
+    "src/domain/**/*.js",
+    "src/services/**/*.js",
+    "src/middleware/**/*.js",
+    "!src/services/dbUtils.js"
+  ],
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutacion/index.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutacion/mutation.json"
+  },
+  "thresholds": {
+    "high": 80,
+    "low": 70,
+    "break": 70
+  },
+  "concurrency": 4,
+  "timeoutMS": 20000,
+  "tempDirName": ".stryker-tmp"
+}

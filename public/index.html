@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AyniMarket – Marketplace solidario</title>
+  <meta name="description" content="Compra directo a productores y artesanos rurales del Perú, sin intermediarios.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="cabecera__barra contenedor">
+      <a class="marca" href="#/" aria-label="AyniMarket, ir al catálogo">
+        <span class="marca__icono" aria-hidden="true"></span>
+        <span class="marca__nombre">Ayni<b>Market</b></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav" id="nav"></ul>
+      </nav>
+    </div>
+    <div class="cabecera__telar" aria-hidden="true"></div>
+  </header>
+
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <p class="cargando">Cargando…</p>
+  </main>
+
+  <div id="anuncio" class="solo-lectores" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p><strong>AyniMarket</strong> – comercio justo para comunidades productoras. Alineado al ODS 10 y a la Ley N.° 29973.</p>
+      <p>Proyecto académico · Calidad y Pruebas de Software · Universidad Privada del Norte</p>
+    </div>
+  </footer>
+</body>
+</html>

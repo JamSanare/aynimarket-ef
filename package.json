@@ -1,0 +1,78 @@
+{
+  "name": "aynimarket",
+  "version": "1.0.0",
+  "description": "AyniMarket – Marketplace Solidario para Productores y Artesanos Rurales (UPN – Calidad y Pruebas de SW)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node node_modules/knex/bin/cli.js migrate:latest --knexfile knexfile.js",
+    "db:seed": "node node_modules/knex/bin/cli.js seed:run --knexfile knexfile.js",
+    "db:reset": "node scripts/reset-db.js",
+    "test": "node node_modules/jest/bin/jest.js",
+    "test:unit": "node node_modules/jest/bin/jest.js tests/unit",
+    "test:integration": "node node_modules/jest/bin/jest.js tests/integration",
+    "test:coverage": "node node_modules/jest/bin/jest.js --coverage --json --outputFile=reports/jest-resultados.json",
+    "test:bdd": "node node_modules/@cucumber/cucumber/bin/cucumber.js",
+    "test:e2e": "node node_modules/@playwright/test/cli.js test",
+    "test:all": "node scripts/demo.js",
+    "lint": "node node_modules/eslint/bin/eslint.js .",
+    "test:mutacion": "node node_modules/@stryker-mutator/core/bin/stryker.js run",
+    "test:lighthouse": "node scripts/lighthouse.js",
+    "test:carga": "node scripts/carga.js",
+    "test:estres": "k6 run --summary-export=reports/k6-estres-resumen.json perf/k6-estres.js",
+    "test:estres:node": "node scripts/estres.js",
+    "test:sobrecarga": "node scripts/sobrecarga.js",
+    "test:robustez": "node node_modules/jest/bin/jest.js tests/integration/robustez.test.js",
+    "test:seguridad": "npm audit --omit=dev --audit-level=high",
+    "reporte": "node scripts/generar-reporte.js",
+    "demo": "node scripts/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "knex": "^3.3.0",
+    "mssql": "^12.7.11",
+    "multer": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@cucumber/cucumber": "^13.3.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@stryker-mutator/core": "^10.0.0",
+    "@stryker-mutator/jest-runner": "^10.0.0",
+    "chrome-launcher": "^1.2.2",
+    "chromedriver": "^156.0.0",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "jest": "^30.5.2",
+    "jest-html-reporter": "^4.4.2",
+    "jest-junit": "^17.0.0",
+    "lighthouse": "^13.5.0",
+    "selenium-webdriver": "^4.51.0",
+    "supertest": "^7.3.1",
+    "wait-on": "^9.5.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "overrides": {
+    "typed-rest-client": {
+      "qs": "^6.15.4"
+    }
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "type": "commonjs"
+}

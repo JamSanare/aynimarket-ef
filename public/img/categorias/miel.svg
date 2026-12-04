@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="presentation">
+<defs><pattern id="r" width="40" height="24" patternUnits="userSpaceOnUse">
+<path d="M0 12 L20 0 L40 12 L20 24 Z" fill="#B45309" opacity=".18"/><path d="M14 12 L20 8 L26 12 L20 16 Z" fill="#78350F" opacity=".35"/></pattern></defs>
+<rect width="400" height="300" fill="#FDE7B0"/>
+<rect width="400" height="300" fill="url(#r)"/>
+<rect y="246" width="400" height="10" fill="#B45309"/><rect y="262" width="400" height="6" fill="#78350F"/><rect y="274" width="400" height="10" fill="#B45309"/>
+<g transform="translate(200 128)" fill="#78350F">
+<path d="M-20 -70h40v20h20v20h20v20h-0v20h-20v20h-20v20h-40v-20h-20v-20h-20v-20h0v-20h20v-20h20z" fill="#B45309"/>
+<circle r="18" fill="#FDE7B0"/><circle r="8" fill="#78350F"/>
+</g></svg>

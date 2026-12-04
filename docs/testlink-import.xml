@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testcases>
+  <testcase name="CP-UNI-01 - Unitaria">
+    <summary>Requisito: HU-01 (escala mayorista). Tipo: Unitaria. Escenario: Límite. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (tests/unit/pricing.test.js)</summary>
+    <preconditions>Producto Torito de Pucará: minorista S/45, mayorista S/32 desde 12 u.</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Cantidades 1, 11, 12, 13. Pasos: Calcular línea con cada cantidad</actions>
+        <expected_results>11 u. = S/495 minorista; 12 u. = S/384 mayorista (límite exacto)</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-02 - Unitaria">
+    <summary>Requisito: RF-03 / validación de cantidad. Tipo: Unitaria. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (pricing.test.js)</summary>
+    <preconditions>Motor de precios cargado</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 0, -1, 1.5, NaN, '12', null. Pasos: calcularLinea con entrada inválida</actions>
+        <expected_results>ValidationError con mensaje exacto</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-03 - Unitaria">
+    <summary>Requisito: HU-02 / RF-07 (umbral S/300). Tipo: Unitaria. Escenario: Límite. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (pricing.test.js)</summary>
+    <preconditions>Orden de un solo producto minorista</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: S/299.99; S/300.00; S/300.01. Pasos: calcularOrden</actions>
+        <expected_results>8 %, 8 %, 5 % respectivamente</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-04 - Unitaria (caso de mutación)">
+    <summary>Requisito: HU-02 / RF-07. Tipo: Unitaria (caso de mutación). Escenario: Límite. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (pricing.test.js)</summary>
+    <preconditions>Kiwicha: minorista S/8, mayorista S/6 desde 40 u.</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 40 u. = S/240. Pasos: calcularOrden</actions>
+        <expected_results>Orden MAYORISTA (5 %) por línea con escala activa</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-05 - Unitaria">
+    <summary>Requisito: RNF (exactitud monetaria). Tipo: Unitaria. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (money.test.js / pricing.test.js)</summary>
+    <preconditions>Subtotal en céntimos</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 7 × S/8.33 = S/58.31. Pasos: calcularOrden con 8 %</actions>
+        <expected_results>Comisión S/4.66; liquidación S/53.65; suma exacta</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-06 - Unitaria">
+    <summary>Requisito: RF-06 (estados de orden). Tipo: Unitaria. Escenario: Positivo y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (orderStatus.test.js)</summary>
+    <preconditions>Máquina de estados cargada</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 3 transiciones válidas; 7 inválidas. Pasos: Probar todas las transiciones</actions>
+        <expected_results>Válidas admitidas; inválidas → ConflictError TRANSICION_INVALIDA</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-UNI-07 - Unitaria">
+    <summary>Requisito: RF-05 (tipos de imagen). Tipo: Unitaria. Escenario: Positivo y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (upload.test.js)</summary>
+    <preconditions>Validador de firmas binarias</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: PNG, JPG válidos; SVG malicioso, PHP, GIF, vacío. Pasos: Detección por firma mágica</actions>
+        <expected_results>PNG/JPG aceptados; el resto → null</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF01-01 - Integración">
+    <summary>Requisito: RF-01 (registro). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RF01-01.json</summary>
+    <preconditions>Base de datos limpia con datos de demo</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Email Ana.Prado@Correo.pe (rol COMPRADOR). Pasos: POST /api/auth/registro</actions>
+        <expected_results>HTTP 201, email en minúsculas, hash bcrypt, JWT válido</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF01-02 - Seguridad">
+    <summary>Requisito: RF-01 (roles y tokens). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (auth.test.js)</summary>
+    <preconditions>Usuarios de prueba creados</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Petición sin token; token con firma manipulada. Pasos: Llamar a rutas protegidas</actions>
+        <expected_results>HTTP 401; recurso ajeno no accesible</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF02-01 - Integración">
+    <summary>Requisito: RF-02 (filtros). Tipo: Integración. Escenario: Positivo y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (catalog.test.js)</summary>
+    <preconditions>Catálogo con productos de varias regiones</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Región Ayacucho; rango S/35–S/45; combinaciones. Pasos: GET /api/productos con filtros</actions>
+        <expected_results>Solo productos que cumplen los filtros</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU01-01 - Integración">
+    <summary>Requisito: HU-01. Tipo: Integración. Escenario: Límite. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-HU01-01.json</summary>
+    <preconditions>Torito en catálogo con escala</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 12 unidades. Pasos: POST /api/carrito/items</actions>
+        <expected_results>HTTP 201; precio mayorista S/32; subtotal S/384</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU01-02 - Integración">
+    <summary>Requisito: HU-01. Tipo: Integración. Escenario: Límite. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-HU01-02.json</summary>
+    <preconditions>Torito en catálogo con escala</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 11 unidades. Pasos: POST /api/carrito/items</actions>
+        <expected_results>Precio minorista S/45; subtotal S/495</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF03-01 - Integración">
+    <summary>Requisito: RF-03 (stock). Tipo: Integración. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RF03-01.json</summary>
+    <preconditions>Torito con stock 5</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Agregar 6 unidades. Pasos: POST /api/carrito/items</actions>
+        <expected_results>HTTP 409 STOCK_INSUFICIENTE</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU02-01 - Integración">
+    <summary>Requisito: HU-02 (comisión). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-HU02-01.json</summary>
+    <preconditions>Carrito con 10 Toritos (mayorista)</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Subtotal S/400; envío S/20. Pasos: POST /api/ordenes/checkout</actions>
+        <expected_results>Comisión 5 % = S/20; liquidación S/380; total S/420</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU02-02 - Integración">
+    <summary>Requisito: HU-02 (comisión). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-HU02-02.json</summary>
+    <preconditions>Carrito con 4 u. sin escala</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Subtotal S/100; envío S/10. Pasos: POST /api/ordenes/checkout</actions>
+        <expected_results>Comisión 8 % = S/8; liquidación S/92; total S/110</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU03-01 - Integración (concurrencia)">
+    <summary>Requisito: HU-03 (inventario). Tipo: Integración (concurrencia). Escenario: Negativo (concurrencia). Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-HU03-01.json</summary>
+    <preconditions>Retablo Ayacuchano con stock 5</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Dos compradores piden 4 u. simultáneamente (Promise.all). Pasos: Dos checkouts concurrentes</actions>
+        <expected_results>Una orden confirmada; stock nunca negativo</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-HU03-02 - Integración (transaccional)">
+    <summary>Requisito: HU-03. Tipo: Integración (transaccional). Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (checkout.test.js)</summary>
+    <preconditions>Orden multi-línea</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Una línea sin stock. Pasos: Checkout con varias líneas</actions>
+        <expected_results>ROLLBACK total; ninguna línea descontada</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF05-01 - Integración">
+    <summary>Requisito: RF-05 (publicación). Tipo: Integración. Escenario: Positivo, negativo y límite. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RF05-01.json (no existe: ver producer.test.js)</summary>
+    <preconditions>Formulario de nuevo producto abierto</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: PNG válido; SVG disfrazado de PNG; &gt;2 MB. Pasos: POST /api/productor/productos</actions>
+        <expected_results>PNG → 201 y URL servible; SVG → 400; &gt;2 MB → 400</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF06-01 - Integración">
+    <summary>Requisito: RF-06 (estados). Tipo: Integración. Escenario: Positivo y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RF06-01.json</summary>
+    <preconditions>Orden en Pendiente</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Saltar Pendiente → Despachado; recorrido secuencial. Pasos: PUT estado de orden</actions>
+        <expected_results>409 al saltar; recorrido completo válido</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RF07-01 - Integración">
+    <summary>Requisito: RF-07 (precio congelado). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RF07-01.json</summary>
+    <preconditions>Orden creada a un precio</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Modificar precio del producto después de la compra. Pasos: Consultar la orden</actions>
+        <expected_results>La orden conserva el precio histórico</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RNF06-01 - Integración">
+    <summary>Requisito: RNF-06 (auditoría). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RNF06-01.json</summary>
+    <preconditions>Producto con precio y stock</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Editar precio 45→48 y stock 50→60. Pasos: PUT producto</actions>
+        <expected_results>Dos registros con usuario, fecha, valor anterior y nuevo</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RNF06-02 - Integración (trigger)">
+    <summary>Requisito: RNF-06. Tipo: Integración (trigger). Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RNF06-02.json</summary>
+    <preconditions>Bitácora con registros</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: UPDATE y DELETE directos. Pasos: Ejecutar sobre auditoria_productos</actions>
+        <expected_results>Bloqueado por trigger</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RNF03-01 - Seguridad">
+    <summary>Requisito: RNF-03 (inyección SQL). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-RNF03-01.json</summary>
+    <preconditions>API activa</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: ' OR 1=1, DROP TABLE, comodines %, _, [. Pasos: Enviar payloads en parámetros</actions>
+        <expected_results>Entrada tratada como texto; sin efecto en BD</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-RNF03-02 - Seguridad">
+    <summary>Requisito: RNF-03 (IDOR). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (producer.test.js)</summary>
+    <preconditions>Dos artesanos registrados</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Editar producto de otro artesano. Pasos: PUT /api/productor/productos/:id</actions>
+        <expected_results>HTTP 404; producto sin cambios</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SEG-02 - Seguridad">
+    <summary>Requisito: RNF-03 (OWASP ZAP). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Pendiente. Evidencia: security/zap-reglas.tsv; .github/workflows/ci.yml (job seguridad, artefacto zap-reporte)</summary>
+    <preconditions>App levantada en e2e-server</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Reglas security/zap-reglas.tsv. Pasos: Escaneo ZAP baseline (job seguridad de ci.yml)</actions>
+        <expected_results>Sin FAIL en reglas de cabeceras, XSS, SQLi</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SEG-03 - Seguridad">
+    <summary>Requisito: RNF-03 (dependencias). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/npm-audit-produccion.json; reports/npm-audit.json; tests/casos/defectos.js (DEF-09)</summary>
+    <preconditions>package-lock.json</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: npm audit --omit=dev --audit-level=high (169 paquetes de producción); npm audit (árbol completo, 1 082 paquetes). Pasos: 1) Ejecutar npm audit sobre producción. 2) Corregir hallazgos. 3) Re-ejecutar.</actions>
+        <expected_results>0 vulnerabilidades altas o críticas en dependencias de producción</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-E2E-01 - Funcional (E2E)">
+    <summary>Requisito: HU-01 / HU-02 (flujo crítico). Tipo: Funcional (E2E). Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json; reports/evidencias/img/CP-E2E-01-1.png</summary>
+    <preconditions>Sesión de comprador; Torito con stock</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 12 Toritos. Pasos: Compra completa en navegador</actions>
+        <expected_results>Precio mayorista visible; orden generada</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-E2E-02 - Funcional (E2E)">
+    <summary>Requisito: RF-03. Tipo: Funcional (E2E). Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json; reports/evidencias/img/CP-E2E-02-1.png</summary>
+    <preconditions>Stock de 5 unidades</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Pedir más que el stock. Pasos: Enviar formulario de compra</actions>
+        <expected_results>Alerta accesible con stock disponible</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-E2E-03 - Funcional (E2E)">
+    <summary>Requisito: RF-06. Tipo: Funcional (E2E). Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json; reports/evidencias/img/CP-E2E-03-1.png</summary>
+    <preconditions>Artesano con pedido recibido</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Login de artesano. Pasos: Avanzar estado del pedido</actions>
+        <expected_results>Estado avanza en orden secuencial</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-ACE-01 - Aceptación (BDD)">
+    <summary>Requisito: HU-01. Tipo: Aceptación (BDD). Escenario: Positivo y límite. Estado de la última ejecución: Aprobado. Evidencia: reports/cucumber.json</summary>
+    <preconditions>Features Gherkin HU-01</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Escenarios 01/02 y valores límite. Pasos: npm run test:bdd</actions>
+        <expected_results>Escenarios aprobados</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-ACE-02 - Aceptación (BDD)">
+    <summary>Requisito: HU-02. Tipo: Aceptación (BDD). Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/cucumber.json</summary>
+    <preconditions>Features Gherkin HU-02</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Comisión 5 % y 8 %. Pasos: npm run test:bdd</actions>
+        <expected_results>Cálculo exacto de comisión</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-ACE-03 - Aceptación (BDD)">
+    <summary>Requisito: HU-03. Tipo: Aceptación (BDD). Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/cucumber.json</summary>
+    <preconditions>Feature HU-03</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Concurrencia sin stock. Pasos: npm run test:bdd</actions>
+        <expected_results>Rechazo y ROLLBACK</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-ACE-04 - Aceptación (BDD)">
+    <summary>Requisito: HU-04 (accesibilidad). Tipo: Aceptación (BDD). Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/cucumber.json</summary>
+    <preconditions>Feature HU-04</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Textos alternativos y lectura. Pasos: npm run test:bdd</actions>
+        <expected_results>Escenario aprobado</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-04 - Carga">
+    <summary>Requisito: RNF-02 (50 VU). Tipo: Carga. Escenario: Positivo (carga nominal). Estado de la última ejecución: Aprobado. Evidencia: reports/k6-resumen.json</summary>
+    <preconditions>API local con datos demo</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 50 VU concurrentes, catálogo + checkout. Pasos: k6 run perf/k6-carga.js (resumen en reports/k6-resumen.json)</actions>
+        <expected_results>0 % fallos; checks ≥ 99 %</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-04R - Rendimiento">
+    <summary>Requisito: RNF-02 (P95 ≤ 2,5 s). Tipo: Rendimiento. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/k6-resumen.json</summary>
+    <preconditions>Igual que CP-NF-04</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Medición de latencia. Pasos: Análisis de http_req_duration</actions>
+        <expected_results>P95 ≤ 2 500 ms</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-EST-01 - Estrés">
+    <summary>Requisito: RNF-02 (punto de quiebre). Tipo: Estrés. Escenario: Límite (punto de quiebre). Estado de la última ejecución: Aprobado. Evidencia: reports/estres-resumen.json; docs/pruebas-no-funcionales.md §1.5</summary>
+    <preconditions>Servidor local (scripts/e2e-server.js) con SQLite temporal y RATE_LIMIT=off; Windows 11, i9-10900KF, Node 24</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Perfil de perf/k6-estres.js: 0→50→100→200 usuarios (pausa 0.5 s) + pico de 400 sin pausa + recuperación con 10. Pasos: npm run test:estres:node (scripts/estres.js); en CI: job &quot;estres&quot;</actions>
+        <expected_results>Errores &lt; 5 % y P95 &lt; 5 s en cada etapa; 0 errores 5xx; recuperación con 0 % de errores y P95 ≤ 2.5 s</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-01 - Accesibilidad">
+    <summary>Requisito: RNF-01 (WCAG 2.1 AA). Tipo: Accesibilidad. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json</summary>
+    <preconditions>Siete vistas en desktop y móvil</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: axe-core (wcag2a/aa, 21a/aa). Pasos: Auditoría Playwright</actions>
+        <expected_results>0 violaciones</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-02 - Accesibilidad">
+    <summary>Requisito: RNF-01 (teclado). Tipo: Accesibilidad. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json</summary>
+    <preconditions>Vistas navegables</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Solo teclado; enlace saltar; foco. Pasos: Navegar y comprar con Tab</actions>
+        <expected_results>Compra completa por teclado</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-03 - Accesibilidad">
+    <summary>Requisito: RNF-01 (Lighthouse). Tipo: Accesibilidad. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/lighthouse/resumen.json</summary>
+    <preconditions>Catálogo, Ingreso y Registro</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Lighthouse CI. Pasos: npm run test:lighthouse</actions>
+        <expected_results>Accesibilidad ≥ 90</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-05 - Métrica (mutación)">
+    <summary>Requisito: RNF-04 (mantenibilidad). Tipo: Métrica (mutación). Escenario: Negativo (mutantes). Estado de la última ejecución: Aprobado. Evidencia: reports/mutacion/mutation.json</summary>
+    <preconditions>Suite Jest completa</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Stryker, umbral de corte 70 %. Pasos: npm run test:mutacion</actions>
+        <expected_results>Puntaje ≥ 70 %</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NF-06 - Métrica (estática)">
+    <summary>Requisito: RNF-04. Tipo: Métrica (estática). Escenario: Positivo. Estado de la última ejecución: Aprobado (con observación). Evidencia: reports/eslint.json (2026-11-13)</summary>
+    <preconditions>Código fuente completo</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: ESLint sobre todo el repositorio. Pasos: npm run lint</actions>
+        <expected_results>0 errores y 0 advertencias</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-01 - Integración">
+    <summary>Requisito: HU/RF-02 · producto sin stock (CP-18). Tipo: Integración. Escenario: Límite (stock 0). Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13)</summary>
+    <preconditions>Producto Iglesia de techo de Pucará con stock 0</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: stockActual = 0. Pasos: GET detalle, GET listado, POST carrito</actions>
+        <expected_results>Se lista; el carrito responde 409 STOCK_INSUFICIENTE</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-02 - Funcional (E2E)">
+    <summary>Requisito: RF-02 · producto sin stock (CP-18). Tipo: Funcional (E2E). Escenario: Límite (stock 0). Estado de la última ejecución: Aprobado. Evidencia: reports/playwright-resultados.json (casos-faltantes.spec.js, 2026-11-13)</summary>
+    <preconditions>Stock 0 fijado vía API del artesano</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Búsqueda 'Iglesia'. Pasos: Abrir catálogo</actions>
+        <expected_results>Tarjeta con 'Sin stock por ahora' y sin botón de agregar</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-03 - Integración">
+    <summary>Requisito: RF-03 · persistencia (CP-21). Tipo: Integración. Escenario: Positivo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13); reports/evidencias/CP-21-01.json</summary>
+    <preconditions>Torito en carrito (3 u.)</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Cerrar sesión y volver a ingresar. Pasos: GET /api/carrito con nuevo token</actions>
+        <expected_results>El carrito conserva 3 u.</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-04 - Seguridad">
+    <summary>Requisito: RNF-03 · expiración JWT (CP-23). Tipo: Seguridad. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13)</summary>
+    <preconditions>Token con exp en el pasado</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Firma válida, vencido. Pasos: GET /api/carrito</actions>
+        <expected_results>401 'Sesión inválida o expirada'</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-05 - Seguridad">
+    <summary>Requisito: RNF-03 · expiración JWT (CP-23). Tipo: Seguridad. Escenario: Límite (8 h). Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13)</summary>
+    <preconditions>Login de comprador</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Token emitido. Pasos: Decodificar exp − iat</actions>
+        <expected_results>8 h (28 800 s)</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-06 - Integración">
+    <summary>Requisito: RF-05 · perfil del artesano (CP-24). Tipo: Integración. Escenario: Positivo y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13)</summary>
+    <preconditions>Artesano registrado</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: nombres y telefono 987654321. Pasos: PUT /api/productor/perfil; GET perfil; consulta BD</actions>
+        <expected_results>Cambio persistido y visible; teléfono inválido y body vacío → 400; comprador → 403</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SF-07 - Funcional">
+    <summary>Requisito: RF-04 · checkout con campos vacíos (CP-25). Tipo: Funcional. Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/jest-resultados.json (casos-faltantes.test.js, 2026-11-13)</summary>
+    <preconditions>Torito en carrito</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: direccionEntrega o telefono vacíos. Pasos: POST /api/ordenes/checkout</actions>
+        <expected_results>400 con campo señalado; sin orden nueva</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-TDD-01 - TDD">
+    <summary>Requisito: OE3 · HU-01 / RF-07 (sugerencia de compra mayorista). Tipo: TDD. Escenario: Positivo, negativo y límite. Estado de la última ejecución: Aprobado. Evidencia: reports/tdd/01-red.json, 02-green.json, 03-refactor.json; docs/tdd.md; reports/evidencias/CP-TDD-01.json</summary>
+    <preconditions>La regla &quot;Agrega N más para pagar S/ X c/u&quot; existía solo en el frontend, sin pruebas</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Torito S/45 / S/32 desde 12 u. con 1, 11, 12, 13 u.; producto sin escala; cantidades 0, −1, 1.5, '3', null; S/8.33 / S/7.50 desde 3 u.. Pasos: 1) RED: escribir 7 pruebas y ejecutarlas sin implementación. 2) GREEN: implementación mínima. 3) REFACTOR: céntimos, reutilizar tieneEscalaMayorista, exponer en GET /api/carrito y ejecutar la suite completa. Cada fase: node scripts/tdd-fase.js</actions>
+        <expected_results>RED con 0 aprobadas; GREEN 7/7; REFACTOR sin romper ninguna prueba</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-MAN-01 - Manual (accesibilidad, lector de pantalla)">
+    <summary>Requisito: HU-04 / RNF-01 (WCAG 2.1: 2.1.1, 2.4.1, 2.4.3, 4.1.2, 4.1.3). Tipo: Manual (accesibilidad, lector de pantalla). Escenario: Positivo y negativo. Estado de la última ejecución: Pendiente. Evidencia: reports/evidencias/manual/CP-MAN-01-*.png + texto del Visor de voz de NVDA</summary>
+    <preconditions>Windows con NVDA 2024+ y Chrome; app en localhost:3000 con datos demo; sin ratón</preconditions>
+    <execution_type>1</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Búsqueda &quot;torito&quot;; filtro Región = Puno; búsqueda &quot;zzz&quot; (sin resultados). Pasos: 1) Tab: primer foco. 2) Activar &quot;Saltar al contenido&quot;. 3) Recorrer encabezados con H. 4) Buscar &quot;torito&quot;. 5) Recorrer tarjetas con Tab. 6) Filtrar Puno. 7) Buscar &quot;zzz&quot;</actions>
+        <expected_results>NVDA anuncia &quot;Saltar al contenido&quot;; foco pasa al contenido; jerarquía h1→h2 sin saltos; se anuncia la cantidad de resultados y el &quot;sin resultados&quot;; ninguna tarjeta o control sin nombre</expected_results>
+        <execution_type>1</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-MAN-02 - Manual (accesibilidad, compra con lector de pantalla)">
+    <summary>Requisito: HU-04 + HU-01 + HU-02 (WCAG 2.1: 3.3.1, 3.3.3, 4.1.3). Tipo: Manual (accesibilidad, compra con lector de pantalla). Escenario: Positivo y negativo. Estado de la última ejecución: Pendiente. Evidencia: reports/evidencias/manual/CP-MAN-02-*.png + texto del Visor de voz de NVDA</summary>
+    <preconditions>NVDA y Chrome; carrito de comprador@aynimarket.pe vacío; sin ratón</preconditions>
+    <execution_type>1</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: 12 Torito de Pucará; dirección &quot;Av. Prueba 123&quot;, Trujillo; teléfono vacío y luego 949246591. Pasos: 1) Ingresar con teclado. 2) Agregar 12 Toritos. 3) Escuchar el carrito. 4) Checkout con teléfono vacío. 5) Completar y confirmar</actions>
+        <expected_results>Se anuncia el precio mayorista S/ 32.00 y el subtotal S/ 384.00; el error del teléfono se anuncia y queda asociado al campo sin crear orden; se anuncia la confirmación con el código de orden</expected_results>
+        <execution_type>1</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-MAN-03 - Manual (exploratoria por sesiones, SBTM)">
+    <summary>Requisito: RF-03, RF-04, HU-02, HU-03. Tipo: Manual (exploratoria por sesiones, SBTM). Escenario: Límite y negativo. Estado de la última ejecución: Pendiente. Evidencia: reports/evidencias/manual/CP-MAN-03-registro.md (hoja de sesión) + capturas</summary>
+    <preconditions>Sesión de comprador; Retablo con stock 5 (npm run db:reset); dos pestañas abiertas; carta de 45 min</preconditions>
+    <execution_type>1</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Cantidades 0, 1, 5, 6, 12; subtotales S/ 299.99 y S/ 300.01; recarga a mitad del checkout; compra desde dos pestañas. Pasos: Explorar carrito y checkout con heurísticas de valores límite, interrupción, concurrencia y cambio de precio por el artesano; registrar notas, preguntas y defectos</actions>
+        <expected_results>Montos siempre conformes (5 %/8 %, envío S/ 20/10); stock nunca negativo; mensajes de rechazo comprensibles; cada hallazgo registrado con pasos para reproducirlo</expected_results>
+        <execution_type>1</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-MAN-04 - Manual (usabilidad, teléfono real)">
+    <summary>Requisito: RNF-01 (WCAG 2.1: 1.4.4, 1.4.10; 2.5.5 como referencia). Tipo: Manual (usabilidad, teléfono real). Escenario: Positivo y límite. Estado de la última ejecución: Pendiente. Evidencia: reports/evidencias/manual/CP-MAN-04-*.png (indicar modelo y versión del sistema)</summary>
+    <preconditions>Teléfono Android o iOS en la misma red; app en http://&lt;IP-del-PC&gt;:3000</preconditions>
+    <execution_type>1</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Texto del sistema al 100 % y al 200 %; orientación vertical y horizontal. Pasos: 1) Catálogo, detalle, carrito y checkout en vertical. 2) En horizontal. 3) Panel del artesano. 4) Repetir 1 y 3 con texto al 200 %</actions>
+        <expected_results>Sin desplazamiento horizontal ni textos cortados o superpuestos; botones operables con el dedo; al 200 % el contenido se reacomoda y sigue operable</expected_results>
+        <execution_type>1</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-MAN-05 - Manual (funcional, flujo del artesano y auditoría)">
+    <summary>Requisito: RF-05, RF-06, RNF-06. Tipo: Manual (funcional, flujo del artesano y auditoría). Escenario: Positivo y negativo. Estado de la última ejecución: Pendiente. Evidencia: reports/evidencias/manual/CP-MAN-05-*.png</summary>
+    <preconditions>Sesiones de artesano, comprador y admin (cuentas del README)</preconditions>
+    <execution_type>1</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: PNG real &lt; 2 MB; archivo .svg renombrado a .png; precio de S/ 45.00 a S/ 48.00. Pasos: 1) Publicar producto con PNG. 2) Intentar con SVG renombrado. 3) Editar precio. 4) Comprador hace un pedido. 5) Avanzar estados y buscar un salto. 6) Admin revisa la auditoría</actions>
+        <expected_results>PNG publicado y visible; SVG rechazado con &quot;Formato de imagen no permitido. Use JPG o PNG.&quot;; estados solo en orden y sin opción de salto; auditoría con usuario, fecha, valor anterior y nuevo del precio y del stock</expected_results>
+        <execution_type>1</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NEG-01 - Robustez (entrada inválida)">
+    <summary>Requisito: RNF-03 / RNF-05 (manejo de errores). Tipo: Robustez (entrada inválida). Escenario: Negativo y límite. Estado de la última ejecución: Fallido. Evidencia: reports/evidencias/CP-NEG-01.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>API activa; límite de cuerpo JSON de 100 KB (express.json)</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: POST /api/auth/login con un cuerpo de 200 KB. Pasos: Enviar el cuerpo sobredimensionado</actions>
+        <expected_results>HTTP 413 Payload Too Large con mensaje claro; sin error interno</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NEG-02 - Robustez (entrada inválida)">
+    <summary>Requisito: RNF-03 / RNF-05 (manejo de errores). Tipo: Robustez (entrada inválida). Escenario: Negativo. Estado de la última ejecución: Fallido. Evidencia: reports/evidencias/CP-NEG-02.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>API activa</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Content-Type: application/json; charset=latin9. Pasos: Enviar una petición con charset no soportado</actions>
+        <expected_results>HTTP 415 Unsupported Media Type; sin error interno</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NEG-03 - Robustez (entrada inválida)">
+    <summary>Requisito: RF-04 (checkout). Tipo: Robustez (entrada inválida). Escenario: Negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-NEG-03.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>Sesión de comprador con el carrito vacío</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Datos de entrega válidos. Pasos: POST /api/ordenes/checkout</actions>
+        <expected_results>HTTP 400 &quot;El carrito está vacío&quot;; ninguna orden creada</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NEG-04 - Robustez (entrada inválida)">
+    <summary>Requisito: RF-02 (catálogo). Tipo: Robustez (entrada inválida). Escenario: Límite y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-NEG-04.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>API activa</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: q de 10 000 caracteres; tamanoPagina = 1 000 000. Pasos: GET /api/productos con cada parámetro</actions>
+        <expected_results>HTTP 400 con el campo señalado (límites 80 caracteres y 48 por página)</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-NEG-05 - Robustez (entrada inválida)">
+    <summary>Requisito: RF-05 (publicación de productos). Tipo: Robustez (entrada inválida). Escenario: Límite y negativo. Estado de la última ejecución: Aprobado. Evidencia: reports/evidencias/CP-NEG-05.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>Sesión de artesano</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Precio 10.555; precio 1e20; stock 1e15. Pasos: POST /api/productor/productos con cada valor</actions>
+        <expected_results>HTTP 400 (&quot;Máximo dos decimales&quot;, máximo S/ 99 999 999.99, stock máximo 1 000 000)</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-CON-01 - Integración (concurrencia)">
+    <summary>Requisito: RF-04 / HU-03 (checkout bajo concurrencia). Tipo: Integración (concurrencia). Escenario: Negativo (colisión). Estado de la última ejecución: Fallido. Evidencia: reports/evidencias/CP-CON-01.json; reports/robustez-resultados.json; tests/integration/robustez.test.js</summary>
+    <preconditions>Comprador con un producto en el carrito; generador de códigos forzado a repetir (AYN-&lt;fecha&gt;-A1B2C3)</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Dos checkouts seguidos del mismo comprador. Pasos: Confirmar dos órdenes que reciben el mismo código aleatorio</actions>
+        <expected_results>Ambas órdenes 201 (el sistema reintenta otro código)</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SOB-01 - Estrés (sobrecarga de lectura)">
+    <summary>Requisito: RNF-02 / RNF-05 (punto de quiebre). Tipo: Estrés (sobrecarga de lectura). Escenario: Límite (punto de quiebre). Estado de la última ejecución: Fallido. Evidencia: reports/sobrecarga-resumen.json; reports/sobrecarga-ejecucion-1.json</summary>
+    <preconditions>Servidor local con SQLite temporal y RATE_LIMIT=off; generador en la misma máquina</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Catálogo sin pausa con 400, 800 y 1 600 usuarios, 20 s por etapa; 2 ejecuciones. Pasos: npm run test:sobrecarga (escenario A)</actions>
+        <expected_results>En cada etapa: P95 ≤ 2 500 ms y fallos &lt; 1 %</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+  <testcase name="CP-SOB-02 - Estrés (sobrecarga de escritura)">
+    <summary>Requisito: RNF-02 / RNF-05 / HU-03 (punto de quiebre). Tipo: Estrés (sobrecarga de escritura). Escenario: Límite (punto de quiebre). Estado de la última ejecución: Fallido. Evidencia: reports/sobrecarga-resumen.json</summary>
+    <preconditions>Igual que CP-SOB-01; 300 compradores registrados; stock 1 000 000</preconditions>
+    <execution_type>2</execution_type>
+    <steps>
+      <step>
+        <step_number>1</step_number>
+        <actions>Datos: Carrito + checkout simultáneos con 25, 50, 100, 200 y 300 usuarios, 20 s por etapa. Pasos: npm run test:sobrecarga (escenario B)</actions>
+        <expected_results>En cada etapa: P95 ≤ 2 500 ms y fallos &lt; 1 %; stock nunca negativo</expected_results>
+        <execution_type>2</execution_type>
+      </step>
+    </steps>
+  </testcase>
+</testcases>

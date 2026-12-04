@@ -1,0 +1,13 @@
+node_modules/
+.env
+data/
+uploads/*
+!uploads/.gitkeep
+coverage/
+reports/
+test-results/
+playwright-report/
+.stryker-tmp/
+*.log
+.DS_Store
+evidencias-capturas/
