@@ -9,5 +9,9 @@ test-results/
 playwright-report/
 .stryker-tmp/
 *.log
+*.db
+*.sqlite
+*.sqlite3
 .DS_Store
 evidencias-capturas/
+reports/ci/

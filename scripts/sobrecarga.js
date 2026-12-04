@@ -20,53 +20,9 @@
  * Limitación: el generador corre en la misma máquina que el servidor.
  */
 const fs = require('fs');
-const http = require('http');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
-
-const agente = new http.Agent({ keepAlive: true, maxSockets: Infinity });
-
-function httpFetch(url, opts = {}) {
-  return new Promise((resolve, reject) => {
-    const u = new URL(url);
-    const body = opts.body;
-    const headers = { ...(opts.headers || {}) };
-    if (body !== undefined && !headers['Content-Length']) {
-      headers['Content-Length'] = Buffer.byteLength(body);
-    }
-    const req = http.request({
-      hostname: u.hostname,
-      port: u.port,
-      path: `${u.pathname}${u.search}`,
-      method: opts.method || 'GET',
-      headers,
-      agent: agente,
-    }, (res) => {
-      const chunks = [];
-      res.on('data', (c) => chunks.push(c));
-      res.on('end', () => {
-        const buf = Buffer.concat(chunks);
-        resolve({
-          status: res.statusCode,
-          ok: res.statusCode >= 200 && res.statusCode < 300,
-          arrayBuffer: async () => buf,
-          text: async () => buf.toString('utf8'),
-          json: async () => JSON.parse(buf.toString('utf8')),
-        });
-      });
-      res.on('error', reject);
-    });
-    req.setTimeout(30000, () => {
-      const err = new Error('Timeout');
-      err.name = 'TimeoutError';
-      req.destroy(err);
-    });
-    req.on('error', reject);
-    if (body !== undefined) req.write(body);
-    req.end();
-  });
-}
 
 const PUERTO = Number(process.env.SOBRECARGA_PORT || 3650);
 const BASE = `http://localhost:${PUERTO}`;
@@ -81,11 +37,12 @@ const json = (method, body, token) => ({
   method,
   headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
   body: body === undefined ? undefined : JSON.stringify(body),
+  signal: AbortSignal.timeout(30000),
 });
 
 async function esperar() {
   for (let i = 0; i < 60; i += 1) {
-    try { if ((await httpFetch(`${BASE}/api/salud`)).ok) return; } catch { /* arrancando */ }
+    try { if ((await fetch(`${BASE}/api/salud`)).ok) return; } catch { /* arrancando */ }
     await dormir(500);
   }
   throw new Error('El servidor de pruebas no arrancó');
@@ -98,7 +55,7 @@ function medir() {
     async peticion(url, opts) {
       const t0 = performance.now();
       try {
-        const r = await httpFetch(BASE + url, opts);
+        const r = await fetch(BASE + url, opts);
         await r.arrayBuffer();
         estados[r.status] = (estados[r.status] || 0) + 1;
         if (r.status >= 500) tipos.http5xx += 1;
@@ -134,7 +91,7 @@ async function etapaLectura(usuarios) {
   const m = medir(); const fin = Date.now() + DURACION_S * 1000;
   const rutas = ['/api/productos', '/api/productos?q=torito', '/api/productos?region=Cusco', '/api/productos/3'];
   await Promise.all(Array.from({ length: usuarios }, async () => {
-    while (Date.now() < fin) await m.peticion(rutas[Math.floor(Math.random() * rutas.length)], {});
+    while (Date.now() < fin) await m.peticion(rutas[Math.floor(Math.random() * rutas.length)], { signal: AbortSignal.timeout(30000) });
   }));
   return resumir('Lectura sin pausa', usuarios, m);
 }
@@ -156,7 +113,7 @@ async function preparar() {
   const maxUsuarios = Math.max(...ESCRITURA);
   const tokens = [];
   for (let i = 0; i < maxUsuarios; i += 1) {
-    const r = await httpFetch(`${BASE}/api/auth/registro`, json('POST', {
+    const r = await fetch(`${BASE}/api/auth/registro`, json('POST', {
       rol: 'COMPRADOR', nombres: `Sobrecarga ${i}`, email: `sobrecarga-${i}@carga.pe`, password: 'Carga12345',
     }));
     const b = await r.json();
@@ -164,8 +121,8 @@ async function preparar() {
     tokens.push(b.token);
   }
   // El artesano sube el stock al máximo permitido para medir capacidad y no agotamiento.
-  const login = await (await httpFetch(`${BASE}/api/auth/login`, json('POST', { email: 'artesano@aynimarket.pe', password: 'Artesano123' }))).json();
-  const propios = await (await httpFetch(`${BASE}/api/productor/productos`, json('GET', undefined, login.token))).json();
+  const login = await (await fetch(`${BASE}/api/auth/login`, json('POST', { email: 'artesano@aynimarket.pe', password: 'Artesano123' }))).json();
+  const propios = await (await fetch(`${BASE}/api/productor/productos`, json('GET', undefined, login.token))).json();
   const lista = Array.isArray(propios) ? propios : propios.productos;
   // mapearProducto anida la categoría: { categoria: { idCategoria, nombre, tipo } }.
   const idDe = (p) => p.idCategoria || (p.categoria && p.categoria.idCategoria);
@@ -176,7 +133,7 @@ async function preparar() {
       precioMayorista: p.precioMayorista, cantidadMinimaMayorista: p.cantidadMinimaMayorista,
       stockActual: 1000000, idCategoria: idDe(p), textoAlternativo: p.textoAlternativo,
     };
-    const r = await httpFetch(`${BASE}/api/productor/productos/${p.idProducto}`, json('PUT', cuerpo, login.token));
+    const r = await fetch(`${BASE}/api/productor/productos/${p.idProducto}`, json('PUT', cuerpo, login.token));
     if (r.ok) ids.push(p.idProducto);
     else console.error(`No se pudo subir el stock de ${p.idProducto}: ${r.status} ${(await r.text()).slice(0, 300)}`);
   }
@@ -230,7 +187,6 @@ async function preparar() {
     console.log(`Servidor caído: ${caido ? JSON.stringify(caido) : 'no'} · errores registrados: ${mensajes.length}`);
     console.log('→ reports/sobrecarga-resumen.json');
   } finally {
-    agente.destroy();
     servidor.kill();
   }
 })();

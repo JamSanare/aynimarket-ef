@@ -110,6 +110,35 @@ const DEFECTOS = [
     correccion: 'Propuesta: usar SQL Server en producción (escrituras concurrentes, B-12) y limitar la concurrencia de checkout con una cola. Pendiente.',
     regresion: 'CP-SOB-02 (scripts/sobrecarga.js, reports/sobrecarga-resumen.json)',
   },
+  // ---- Defectos ABIERTOS encontrados el 04/12/2026 en exploración asistida y pruebas a escala ----
+  {
+    id: 'DEF-16', severidad: 'Baja', estado: 'Abierto', detectadoPor: 'Ejecución asistida CP-MAN-03 (sesión exploratoria carrito)',
+    descripcion: 'Cuando un producto tiene stockActual menor que cantidadMinimaMayorista (p. ej. Retablo Ayacuchano: stock 5, mínimo mayorista 6), el carrito sugiere "Agrega 1 más para pagar S/ 95.00 c/u." y sugerirMayorista() devuelve sugerencia aunque no existe stock suficiente para alcanzar la escala.',
+    causa: 'Ni sugerirMayorista (src/domain/pricing.js) ni el cálculo duplicado en el frontend (public/js/vistas/carrito.js L80 y L90, ver B-14) verifican que producto.stockActual >= producto.cantidadMinimaMayorista antes de sugerir agregar unidades.',
+    correccion: 'Propuesta: devolver null en sugerirMayorista cuando stockActual < cantidadMinimaMayorista y consumir sugerenciaMayorista desde la API en carrito.js (cierra B-14). Pendiente.',
+    regresion: 'DEF-16 (tests/unit/sugerencia-mayorista.test.js, test.failing)',
+  },
+  {
+    id: 'DEF-17', severidad: 'Media', estado: 'Abierto', detectadoPor: 'Prueba grande de carrito y orden (CP-VOL-02)',
+    descripcion: 'POST /api/carrito/items rechaza cantidad=99 999 (>10 000) con HTTP 400, pero mediante llamadas sucesivas de ≤10 000 unidades (p. ej. 9×10 000 + 9 999) cartService.agregar() permite acumular 99 999 unidades en una línea y completar el checkout.',
+    causa: 'El límite máximo de 10 000 unidades solo se valida en Zod sobre la cantidad recibida en cada petición (src/validation.js L64), no sobre la cantidad acumulada resultante en cartService.agregar() (src/services/cartService.js L108).',
+    correccion: 'Propuesta: validar nueva <= 10000 en cartService.agregar() lanzando ValidationError (400) cuando se supere el tope por línea. Pendiente.',
+    regresion: 'CP-VOL-02 / DEF-17 (tests/integration/volumen.test.js, test.failing)',
+  },
+  {
+    id: 'DEF-18', severidad: 'Media', estado: 'Abierto', detectadoPor: 'Prueba grande de entradas y registro masivo (CP-VOL-08)',
+    descripcion: 'Ante registros simultáneos con el mismo correo (10 000 peticiones en 50 oleadas de 200), 1 devolvió 201, 9 903 devolvieron 409 y 96 respondieron HTTP 500 (ERROR_INTERNO) en lugar de 409 EMAIL_DUPLICADO. Solo se creó 1 usuario en BD.',
+    causa: 'Condición de carrera TOCTOU en authService.registrar() (src/services/authService.js L51–60): el chequeo previo SELECT usuarios WHERE email ocurre antes de await bcrypt.hash(), permitiendo que peticiones concurrentes lleguen al INSERT y fallen con UNIQUE constraint failed sin ser capturado como ConflictError.',
+    correccion: 'Propuesta: capturar el error de violación de unicidad en el INSERT de usuarios y traducirlo a ConflictError (HTTP 409, EMAIL_DUPLICADO). Pendiente.',
+    regresion: 'CP-VOL-08 / DEF-18 (tests/integration/volumen.test.js, test.failing)',
+  },
+  {
+    id: 'DEF-19', severidad: 'Baja', estado: 'Abierto', detectadoPor: 'Prueba grande de crecimiento de auditoría (CP-VOL-09)',
+    descripcion: 'Con 50 000 registros en auditoria_productos, GET /api/admin/auditoria ignora el parámetro ?idUsuario (devuelve todos los usuarios), limita la respuesta a 200 filas fijas sin paginación (49 800 registros inaccesibles vía API) y carece de índice en idUsuario (EXPLAIN QUERY PLAN: SCAN a).',
+    causa: 'src/routes.js L98–101 solo extrae idProducto y auditService.listar() aplica .limit(200) sin soporte de paginación ni filtro por idUsuario; la migración inicial solo indexa idProducto.',
+    correccion: 'Propuesta: agregar filtro por idUsuario y paginación (pagina/tamanoPagina) con validación Zod en GET /api/admin/auditoria, y crear índice compuesto (idUsuario, idAuditoria). Pendiente.',
+    regresion: 'CP-VOL-09 / DEF-19 (tests/integration/volumen.test.js, test.failing)',
+  },
 ];
 
 module.exports = { DEFECTOS };

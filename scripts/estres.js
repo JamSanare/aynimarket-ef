@@ -15,28 +15,9 @@
  * compiten por la CPU; los tiempos son una cota superior de los del servidor solo.
  */
 const fs = require('fs');
-const http = require('http');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
-
-const agente = new http.Agent({ keepAlive: true, maxSockets: Infinity });
-
-function peticionHttp(url, timeoutMs = 30000) {
-  return new Promise((resolve, reject) => {
-    const req = http.get(url, { agent: agente }, (res) => {
-      res.on('data', () => {});
-      res.on('end', () => resolve({ status: res.statusCode, ok: res.statusCode >= 200 && res.statusCode < 300 }));
-      res.on('error', reject);
-    });
-    req.setTimeout(timeoutMs, () => {
-      const err = new Error('Timeout');
-      err.name = 'TimeoutError';
-      req.destroy(err);
-    });
-    req.on('error', reject);
-  });
-}
 
 const PUERTO = Number(process.env.ESTRES_PORT || 3600);
 const BASE = `http://localhost:${PUERTO}`;
@@ -55,7 +36,7 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function esperar(url) {
   for (let i = 0; i < 60; i += 1) {
-    try { if ((await peticionHttp(`${url}/api/salud`, 2000)).ok) return; } catch { /* arrancando */ }
+    try { if ((await fetch(`${url}/api/salud`)).ok) return; } catch { /* arrancando */ }
     await dormir(500);
   }
   throw new Error('El servidor de pruebas no arrancó');
@@ -83,7 +64,8 @@ async function ejecutarEtapa(etapa) {
       const ruta = RUTAS[Math.floor(Math.random() * RUTAS.length)];
       const t0 = performance.now();
       try {
-        const r = await peticionHttp(BASE + ruta, 30000);
+        const r = await fetch(BASE + ruta, { signal: AbortSignal.timeout(30000) });
+        await r.arrayBuffer();
         estados[r.status] = (estados[r.status] || 0) + 1;
         if (r.status !== 200) errores += 1;
         if (r.status >= 500) errores5xx += 1;
@@ -181,7 +163,6 @@ async function ejecutarEtapa(etapa) {
     console.log(`Resultado: ${resumen.resultado} → reports/estres-resumen.json`);
     process.exitCode = resumen.resultado === 'APROBADO' ? 0 : 1;
   } finally {
-    agente.destroy();
     servidor.kill();
   }
 })();

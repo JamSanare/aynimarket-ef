@@ -1,0 +1,43 @@
+{
+  "id": "CP-RF05-01",
+  "fecha": "2026-12-04T22:15:52.024Z",
+  "peticion": {
+    "metodo": "POST",
+    "ruta": "/api/productor/productos",
+    "imagen": "jarra.png (firma PNG 16 bytes)"
+  },
+  "respuesta": {
+    "status": 201,
+    "body": {
+      "idProducto": 13,
+      "nombre": "Jarra de cerámica Chulucanas",
+      "descripcion": "Jarra decorada con la técnica de paleteado y ahumado.",
+      "precioMinorista": 70,
+      "precioMayorista": 55,
+      "cantidadMinimaMayorista": 6,
+      "stockActual": 15,
+      "imagenUrl": "/uploads/9362f925-afd4-444a-bb26-c620d0aa6730.png",
+      "textoAlternativo": "Jarra de cerámica negra con dibujos geométricos claros",
+      "activo": true,
+      "fechaCreacion": "2026-12-04T22:15:52.000Z",
+      "categoria": {
+        "idCategoria": 1,
+        "nombre": "Cerámica",
+        "tipo": "ARTESANAL"
+      },
+      "productor": {
+        "idProductor": 1,
+        "nombreEmprendimiento": "Cerámica Pucará Mamani",
+        "region": "Puno"
+      }
+    }
+  },
+  "verificacionImagen": {
+    "ruta": "/uploads/9362f925-afd4-444a-bb26-c620d0aa6730.png",
+    "status": 200
+  },
+  "verificacionCatalogo": {
+    "consulta": "/api/productos?q=chulucanas",
+    "encontrados": 1
+  }
+}

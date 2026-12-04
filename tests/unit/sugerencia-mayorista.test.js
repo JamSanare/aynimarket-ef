@@ -46,4 +46,9 @@ describe('sugerirMayorista – cuántas unidades faltan para el precio mayorista
     const p = { idProducto: 3, precioMinorista: 8.33, precioMayorista: 7.5, cantidadMinimaMayorista: 3 };
     expect(sugerirMayorista(p, 2)).toEqual({ faltan: 1, cantidadMinimaMayorista: 3, precioMayorista: 7.5, ahorro: 2.49 });
   });
+
+  test.failing('DEF-16 (abierto): no debe sugerir escala mayorista cuando stockActual < cantidadMinimaMayorista', () => {
+    const retablo = { idProducto: 3, precioMinorista: 120, precioMayorista: 95, cantidadMinimaMayorista: 6, stockActual: 5 };
+    expect(sugerirMayorista(retablo, 5)).toBeNull();
+  });
 });

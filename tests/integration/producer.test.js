@@ -35,6 +35,12 @@ describe('RF-05: publicación de productos', () => {
     expect(img.status).toBe(200);
     const catalogo = await request(app).get('/api/productos?q=chulucanas');
     expect(catalogo.body.productos).toHaveLength(1);
+    evidencia('CP-RF05-01', {
+      peticion: { metodo: 'POST', ruta: '/api/productor/productos', imagen: 'jarra.png (firma PNG 16 bytes)' },
+      respuesta: { status: res.status, body: res.body },
+      verificacionImagen: { ruta: res.body.imagenUrl, status: img.status },
+      verificacionCatalogo: { consulta: '/api/productos?q=chulucanas', encontrados: catalogo.body.productos.length },
+    });
   });
 
   test('acepta JPG', async () => {
